@@ -25,11 +25,7 @@ public class RebateService(IRebateDataStore rebateDataStore, IProductDataStore p
         switch (rebate.Incentive)
         {
             case IncentiveType.FixedCashAmount:
-                if (rebate == null)
-                {
-                    result.Success = false;
-                }
-                else if (!product.SupportedIncentives.HasFlag(SupportedIncentiveType.FixedCashAmount))
+                if (!product.SupportedIncentives.HasFlag(SupportedIncentiveType.FixedCashAmount))
                 {
                     result.Success = false;
                 }
@@ -45,11 +41,7 @@ public class RebateService(IRebateDataStore rebateDataStore, IProductDataStore p
                 break;
 
             case IncentiveType.FixedRateRebate:
-                if (rebate == null)
-                {
-                    result.Success = false;
-                }
-                else if (product == null)
+                if (product == null)
                 {
                     result.Success = false;
                 }
@@ -69,11 +61,7 @@ public class RebateService(IRebateDataStore rebateDataStore, IProductDataStore p
                 break;
 
             case IncentiveType.AmountPerUom:
-                if (rebate == null)
-                {
-                    result.Success = false;
-                }
-                else if (product == null)
+                if (product == null)
                 {
                     result.Success = false;
                 }
