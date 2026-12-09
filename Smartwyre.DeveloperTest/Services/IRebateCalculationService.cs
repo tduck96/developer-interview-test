@@ -2,7 +2,7 @@
 
 namespace Smartwyre.DeveloperTest.Services;
 
-public interface IRebateService
+public interface IRebateCalculationService
 {
     CalculateRebateResult Calculate(CalculateRebateRequest request);
 }

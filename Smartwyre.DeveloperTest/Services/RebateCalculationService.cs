@@ -3,7 +3,7 @@ using Smartwyre.DeveloperTest.Types;
 
 namespace Smartwyre.DeveloperTest.Services;
 
-public class RebateService(IRebateDataStore rebateDataStore, IProductDataStore productDataStore) : IRebateService
+public class RebateCalculationService(IRebateDataStore rebateDataStore, IProductDataStore productDataStore) : IRebateCalculationService
 {
     public CalculateRebateResult Calculate(CalculateRebateRequest request)
     {
