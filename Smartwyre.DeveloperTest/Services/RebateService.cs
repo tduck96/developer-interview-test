@@ -7,8 +7,16 @@ public class RebateService(IRebateDataStore rebateDataStore, IProductDataStore p
 {
     public CalculateRebateResult Calculate(CalculateRebateRequest request)
     {
-        Rebate rebate = rebateDataStore.GetRebate(request.RebateIdentifier);
-        Product product = productDataStore.GetProduct(request.ProductIdentifier);
+        var rebate = rebateDataStore.GetRebate(request.RebateIdentifier);
+        var product = productDataStore.GetProduct(request.ProductIdentifier);
+
+        if (rebate is null)
+        {
+            return new()
+            {
+                Success = false
+            };
+        }
 
         var result = new CalculateRebateResult();
 
