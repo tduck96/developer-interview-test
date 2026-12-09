@@ -10,7 +10,7 @@ public class RebateService(IRebateDataStore rebateDataStore, IProductDataStore p
         var rebate = rebateDataStore.GetRebate(request.RebateIdentifier);
         var product = productDataStore.GetProduct(request.ProductIdentifier);
 
-        if (rebate is null)
+        if (rebate is null || product is null)
         {
             return new()
             {
@@ -41,11 +41,7 @@ public class RebateService(IRebateDataStore rebateDataStore, IProductDataStore p
                 break;
 
             case IncentiveType.FixedRateRebate:
-                if (product == null)
-                {
-                    result.Success = false;
-                }
-                else if (!product.SupportedIncentives.HasFlag(SupportedIncentiveType.FixedRateRebate))
+                if (!product.SupportedIncentives.HasFlag(SupportedIncentiveType.FixedRateRebate))
                 {
                     result.Success = false;
                 }
@@ -61,11 +57,7 @@ public class RebateService(IRebateDataStore rebateDataStore, IProductDataStore p
                 break;
 
             case IncentiveType.AmountPerUom:
-                if (product == null)
-                {
-                    result.Success = false;
-                }
-                else if (!product.SupportedIncentives.HasFlag(SupportedIncentiveType.AmountPerUom))
+                if (!product.SupportedIncentives.HasFlag(SupportedIncentiveType.AmountPerUom))
                 {
                     result.Success = false;
                 }
