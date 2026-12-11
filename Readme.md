@@ -47,31 +47,13 @@ Once you have completed the exercise either ensure your repository is available 
 
 # My Notes (Thomas)
 
-## How to run it
+Run it: `dotnet run --project Smartwyre.DeveloperTest.Runner -- REBATE1 PRODUCT1 5` (or leave the args off and it'll prompt). The data stores are still stubs, so it prints `Success: False`. The unit tests cover the actual logic.
 
-```
-dotnet test
-dotnet run --project Smartwyre.DeveloperTest.Runner -- REBATE1 PRODUCT1 5
-```
+What I did:
+- Injected the data stores so the service can be tested.
+- Fail fast if the rebate or product isn't found (a missing rebate used to crash).
+- Swapped the switch for one calculator class per incentive type. New type = new class + one DI line.
 
-Leave off any of the arguments and it'll prompt you for them. The data stores are still the stubs from the original code and return empty objects, so the Runner will print `Success: False`. The unit tests are where the calculations actually get proven out.
+Honestly, in real life I'd push back on this abstraction unless more rebate types are actually coming. With 3 types the switch would've been fine, and it's easier to see everything in one place. The abstraction can always be added later. The brief says more types are coming, so I went with it.
 
-## What I changed and why
-
-- First thing I saw was the data stores getting newed up inside the method, so you couldn't test it. Pulled out interfaces and injected them.
-- The old code checked if `rebate` was null *inside* a switch on `rebate.Incentive`, so a missing rebate just blew up. Moved the rebate and product null checks to the top and fail fast.
-- Kept the name `RebateService`, though I'd call it `RebateCalculationService`. "Rebate service" reads like CRUD to me, this only calculates.
-- Swapped the switch for a strategy pattern. One calculator class per incentive type, each one just does its validation and math. The service grabs the right one by incentive type. Adding a new type is a new class and one line of DI registration, the service doesn't change.
-- Calculators are singletons since they're stateless. The data stores and service are scoped, because in real life the stores would be sitting on a DbContext.
-
-## Honestly though
-
-In real life I'd push back hard on this abstraction. I'd want to know if more rebate types are actually in the product pipeline before doing it. With only 3 types, this could have been cleaned up just fine with the switch left intact.
-
-That isn't ideal and it isn't forward thinking, but abstractions have downsides too. Sometimes it's quicker for a dev to see everything in one place instead of digging through multiple files like you have to with this strategy setup. And the abstraction can ALWAYS be added later, when that actual new rebate type comes down the pipeline. The brief says more types are coming, so I went with the strategy here.
-
-I also thought about making `Rebate` abstract with an overridable `Calculate` (polymorphism on the domain model). That makes more sense if the data store already handed back the right subclass, but it doesn't here, so you'd just end up moving the switch into the data store.
-
-If each rebate already had its type stored as an enum in the db, the data layer could hand back the right subclass (`FixedRateRebate`, `AmountPerUom`, etc.) and that approach would work well. I've used that pattern in real life before.
-
-I used Claude Code to help, same as I do professionally. The design calls and trade-offs above are mine and I'm happy to walk through any of it.
+I used Claude Code to help, same as I do professionally.
