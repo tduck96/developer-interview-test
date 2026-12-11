@@ -73,4 +73,6 @@ That isn't ideal and it isn't forward thinking, but abstractions have downsides 
 
 I also thought about making `Rebate` abstract with an overridable `Calculate` (polymorphism on the domain model). That makes more sense if the data store already handed back the right subclass, but it doesn't here, so you'd just end up moving the switch into the data store.
 
+Where it would make sense is if each rebate already had its type stored as an enum value in the db. Then the data layer can just look at it and go, ok, this rebate's type is `FixedRateRebate`, so hand back a `FixedRateRebate`, this one's `AmountPerUom`, so hand back an `AmountPerUom`, etc. (EF Core can do this for you with a discriminator column.) At that point each rebate subclass can own its own `Calculate` and only carry the fields it actually uses, instead of every rebate having both `Amount` and `Percentage`.
+
 I used Claude Code to help, same as I do professionally. The design calls and trade-offs above are mine and I'm happy to walk through any of it.
