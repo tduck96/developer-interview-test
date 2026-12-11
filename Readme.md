@@ -44,3 +44,14 @@ You are free to use any frameworks/NuGet packages that you see fit. You should p
 Feel free to use code comments to describe your changes. You are also welcome to update this readme with any important details for us to consider.
 
 Once you have completed the exercise either ensure your repository is available publicly or contact the hiring manager to set up a private share.
+
+# My Notes (Thomas)
+
+What I did:
+- Injected the data stores so the service can be tested.
+- Fail fast if the rebate or product isn't found (a missing rebate used to crash).
+- Swapped the switch for one calculator class per incentive type. New type = new class + one DI line.
+
+Honestly, in real life I'd push back on this abstraction unless more rebate types are actually coming. With 3 types the switch would've been fine, and it's easier to see everything in one place. The abstraction can always be added later. The brief says more types are coming, so I went with it.
+
+I used Claude Code to help, same as I do professionally.
