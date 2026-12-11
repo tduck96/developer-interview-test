@@ -1,8 +1,5 @@
-﻿using System;
+﻿namespace Smartwyre.DeveloperTest.Types;
 
-namespace Smartwyre.DeveloperTest.Types;
-
-[Flags]
 public enum SupportedIncentiveType
 {
     FixedRateRebate = 1 << 0,
