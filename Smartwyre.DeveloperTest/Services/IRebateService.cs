@@ -5,7 +5,7 @@ namespace Smartwyre.DeveloperTest.Services;
 /// <summary>
 /// Runs the "calculate a rebate" use case.
 /// </summary>
-public interface IRebateCalculationService
+public interface IRebateService
 {
     /// <summary>
     /// Loads the rebate and product for the request, calculates the rebate amount

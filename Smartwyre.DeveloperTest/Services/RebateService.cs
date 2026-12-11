@@ -1,4 +1,7 @@
-﻿using System.Collections.Generic;
+﻿// I'd rename this to RebateCalculationService as it seems more accurate to what the service is doing, but I've kept the original name.
+// Rebate service to me reads more like a CRUD service for rebates, whereas this is more of a calculation service for rebates
+// Perhaps nitpicky, but I think it makes the purpose of the service clearer.
+using System.Collections.Generic;
 using System.Linq;
 using Smartwyre.DeveloperTest.Calculators;
 using Smartwyre.DeveloperTest.Data;
@@ -6,13 +9,10 @@ using Smartwyre.DeveloperTest.Types;
 
 namespace Smartwyre.DeveloperTest.Services;
 
-// I renamed this as it seems more accurate to what the service is doing, but I can rename it back if you prefer.
-// Rebate service to me reads more like a CRUD service for rebates, whereas this is more of a calculation service for rebates
-// Perhaps nitpicky, but I think it makes the purpose of the service clearer.
-public class RebateCalculationService(
+public class RebateService(
     IRebateDataStore rebateDataStore,
     IProductDataStore productDataStore,
-    IEnumerable<IRebateCalculator> calculators) : IRebateCalculationService
+    IEnumerable<IRebateCalculator> calculators) : IRebateService
 {
     // Throws on startup if two calculators claim the same incentive type.
     private readonly Dictionary<IncentiveType, IRebateCalculator> _calculators =

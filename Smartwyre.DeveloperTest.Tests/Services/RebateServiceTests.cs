@@ -8,7 +8,7 @@ using Xunit;
 
 namespace Smartwyre.DeveloperTest.Tests.Services;
 
-public class RebateCalculationServiceTests
+public class RebateServiceTests
 {
     private readonly IRebateDataStore _rebateDataStore = Substitute.For<IRebateDataStore>();
     private readonly IProductDataStore _productDataStore = Substitute.For<IProductDataStore>();
@@ -18,7 +18,7 @@ public class RebateCalculationServiceTests
     private readonly Product _product = new() { Identifier = "P1" };
     private readonly CalculateRebateRequest _request = new() { RebateIdentifier = "R1", ProductIdentifier = "P1", Volume = 5m };
 
-    public RebateCalculationServiceTests()
+    public RebateServiceTests()
     {
         _rebateDataStore.GetRebate("R1").Returns(_rebate);
         _productDataStore.GetProduct("P1").Returns(_product);
@@ -28,7 +28,7 @@ public class RebateCalculationServiceTests
         _calculator.Calculate(_rebate, _product, _request).Returns(42m);
     }
 
-    private RebateCalculationService CreateService(params IRebateCalculator[] calculators) =>
+    private RebateService CreateService(params IRebateCalculator[] calculators) =>
         new(_rebateDataStore, _productDataStore, calculators);
 
     [Fact]

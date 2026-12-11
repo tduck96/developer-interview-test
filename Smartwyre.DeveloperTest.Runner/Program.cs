@@ -19,7 +19,7 @@ class Program
             .AddSingleton<IRebateCalculator, FixedCashAmountCalculator>()
             .AddSingleton<IRebateCalculator, FixedRateRebateCalculator>()
             .AddSingleton<IRebateCalculator, AmountPerUomCalculator>()
-            .AddScoped<IRebateCalculationService, RebateCalculationService>()
+            .AddScoped<IRebateService, RebateService>()
             .BuildServiceProvider();
 
         using var scope = services.CreateScope();
@@ -32,7 +32,7 @@ class Program
         };
 
         var result = scope.ServiceProvider
-            .GetRequiredService<IRebateCalculationService>()
+            .GetRequiredService<IRebateService>()
             .Calculate(request);
 
         Console.WriteLine($"Success: {result.Success}");

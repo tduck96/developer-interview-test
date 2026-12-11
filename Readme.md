@@ -60,7 +60,7 @@ Leave off any of the arguments and it'll prompt you for them. The data stores ar
 
 - First thing I saw was the data stores getting newed up inside the method, so you couldn't test it. Pulled out interfaces and injected them.
 - The old code checked if `rebate` was null *inside* a switch on `rebate.Incentive`, so a missing rebate just blew up. Moved the rebate and product null checks to the top and fail fast.
-- Renamed `RebateService` to `RebateCalculationService`. "Rebate service" reads like CRUD to me, this only calculates.
+- Kept the name `RebateService`, though I'd call it `RebateCalculationService`. "Rebate service" reads like CRUD to me, this only calculates.
 - Swapped the switch for a strategy pattern. One calculator class per incentive type, each one just does its validation and math. The service grabs the right one by incentive type. Adding a new type is a new class and one line of DI registration, the service doesn't change.
 - Calculators are singletons since they're stateless. The data stores and service are scoped, because in real life the stores would be sitting on a DbContext.
 - Added `[Flags]` to `SupportedIncentiveType` since it's already being used as flags.
