@@ -2,6 +2,8 @@
 
 namespace Smartwyre.DeveloperTest.Calculators;
 
+// All in one file so you can review easily, not to mimic prod standards
+
 /// <summary>
 /// Validates and calculates the rebate amount for a single incentive type.
 /// Add a new implementation (and register it) to support a new incentive type.

@@ -47,8 +47,6 @@ Once you have completed the exercise either ensure your repository is available 
 
 # My Notes (Thomas)
 
-Run it: `dotnet run --project Smartwyre.DeveloperTest.Runner -- REBATE1 PRODUCT1 5` (or leave the args off and it'll prompt). The data stores are still stubs, so it prints `Success: False`. The unit tests cover the actual logic.
-
 What I did:
 - Injected the data stores so the service can be tested.
 - Fail fast if the rebate or product isn't found (a missing rebate used to crash).
