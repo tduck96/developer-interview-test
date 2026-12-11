@@ -51,10 +51,10 @@ Once you have completed the exercise either ensure your repository is available 
 
 ```
 dotnet test
-dotnet run --project Smartwyre.DeveloperTest.Runner -- RATE10 WIDGET 5
+dotnet run --project Smartwyre.DeveloperTest.Runner -- REBATE1 PRODUCT1 5
 ```
 
-Leave off any of the arguments and it'll prompt you for them. The Runner has some seeded in-memory data since the real data stores just return empty objects. It prints the rebates and products it knows about when it starts.
+Leave off any of the arguments and it'll prompt you for them. The data stores are still the stubs from the original code and return empty objects, so the Runner will print `Success: False`. The unit tests are where the calculations actually get proven out.
 
 ## What I changed and why
 
