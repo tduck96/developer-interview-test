@@ -1,10 +1,20 @@
-﻿using Smartwyre.DeveloperTest.Data;
+﻿using System.Collections.Generic;
+using System.Linq;
+using Smartwyre.DeveloperTest.Calculators;
+using Smartwyre.DeveloperTest.Data;
 using Smartwyre.DeveloperTest.Types;
 
 namespace Smartwyre.DeveloperTest.Services;
 
-public class RebateCalculationService(IRebateDataStore rebateDataStore, IProductDataStore productDataStore) : IRebateCalculationService
+public class RebateCalculationService(
+    IRebateDataStore rebateDataStore,
+    IProductDataStore productDataStore,
+    IEnumerable<IRebateCalculator> calculators) : IRebateCalculationService
 {
+    // Throws on startup if two calculators claim the same incentive type.
+    private readonly Dictionary<IncentiveType, IRebateCalculator> _calculators =
+        calculators.ToDictionary(c => c.IncentiveType);
+
     public CalculateRebateResult Calculate(CalculateRebateRequest request)
     {
         var rebate = rebateDataStore.GetRebate(request.RebateIdentifier);
@@ -18,66 +28,21 @@ public class RebateCalculationService(IRebateDataStore rebateDataStore, IProduct
             };
         }
 
-        var result = new CalculateRebateResult();
-
-        var rebateAmount = 0m;
-
-        switch (rebate.Incentive)
+        if (!_calculators.TryGetValue(rebate.Incentive, out var calculator)
+            || !calculator.CanCalculate(rebate, product, request))
         {
-            case IncentiveType.FixedCashAmount:
-                if (!product.SupportedIncentives.HasFlag(SupportedIncentiveType.FixedCashAmount))
-                {
-                    result.Success = false;
-                }
-                else if (rebate.Amount == 0)
-                {
-                    result.Success = false;
-                }
-                else
-                {
-                    rebateAmount = rebate.Amount;
-                    result.Success = true;
-                }
-                break;
-
-            case IncentiveType.FixedRateRebate:
-                if (!product.SupportedIncentives.HasFlag(SupportedIncentiveType.FixedRateRebate))
-                {
-                    result.Success = false;
-                }
-                else if (rebate.Percentage == 0 || product.Price == 0 || request.Volume == 0)
-                {
-                    result.Success = false;
-                }
-                else
-                {
-                    rebateAmount += product.Price * rebate.Percentage * request.Volume;
-                    result.Success = true;
-                }
-                break;
-
-            case IncentiveType.AmountPerUom:
-                if (!product.SupportedIncentives.HasFlag(SupportedIncentiveType.AmountPerUom))
-                {
-                    result.Success = false;
-                }
-                else if (rebate.Amount == 0 || request.Volume == 0)
-                {
-                    result.Success = false;
-                }
-                else
-                {
-                    rebateAmount += rebate.Amount * request.Volume;
-                    result.Success = true;
-                }
-                break;
+            return new()
+            {
+                Success = false
+            };
         }
 
-        if (result.Success)
-        {
-            rebateDataStore.StoreCalculationResult(rebate, rebateAmount);
-        }
+        var rebateAmount = calculator.Calculate(rebate, product, request);
+        rebateDataStore.StoreCalculationResult(rebate, rebateAmount);
 
-        return result;
+        return new()
+        {
+            Success = true
+        };
     }
 }
